@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Profiling;
 
@@ -6,6 +7,9 @@ public class ExperimentRunner : MonoBehaviour
 {
     [SerializeField]
     private EntityManager entityManager;
+
+    [SerializeField]
+    private TextMeshProUGUI text;
 
     [SerializeField]
     private int entityStepAmount = 100;
@@ -44,6 +48,7 @@ public class ExperimentRunner : MonoBehaviour
         for (int i = 0; i < sorters.Length; i++) {
             experimentSampler.StartColumn(sorters[i].name);
             Sorter sorter = sorters[i];
+            text.text = sorter.name;
             for (int j = 0; j < entityAmounts.Length; j++) {
                 Profiler.BeginSample("Set entity count");
                 entityManager.SetEntityCount(entityAmounts[j]);
