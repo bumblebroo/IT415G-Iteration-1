@@ -70,7 +70,7 @@ public class ExperimentRunner : MonoBehaviour
                     experimentSampler.EndSample();
                     
                     SetColour(results);
-                    
+
                     Profiler.EndSample();
                     yield return null;
                 }

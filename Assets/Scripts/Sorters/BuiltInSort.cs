@@ -1,11 +1,9 @@
-using System.Collections.Generic;
-using System.Linq;
+using System;
 using UnityEngine;
 
 public class BuiltInSort : Sorter {
     public override Entity[] Sort(Entity[] input) {
-        List<Entity> result = new List<Entity>(input);
-        result.Sort();
-        return result.ToArray();
+        Array.Sort(input);
+        return input;
     }
 }
